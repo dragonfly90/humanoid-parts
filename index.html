@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人形机器人部件图鉴</title>
+<meta name="claude:search" content="面向普通读者的人形机器人科普图鉴：48 种部件，每种都有照片、通俗比喻、作用和难点。可以点击机器人插图的部位、按类别筛选或搜索，也有工作原理、真实机器人照片和名词解释。橙红色首屏配白色机器人插图。Humanoid robot parts guide, illustrated explainer, components encyclopedia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,ul,dl,dd,ol{margin:0;padding:0}
+h1{font-size:clamp(28px,4.7vw,52px);line-height:1.12;font-weight:900}
+h1 span{display:inline-block}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;font-weight:900}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hero{background:var(--hero);color:#fff;padding:0 max(5vw,16px);overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px 0}
+nav b{margin-right:auto;font-size:17px}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.top p{margin:18px 0 26px;font-size:17px;max-width:26em}
+.hero :focus-visible{outline-color:#fff}
+.find{display:flex;background:#fff;border-radius:10px;overflow:hidden;max-width:440px}
+.find input{flex:1;border:0;padding:13px 16px;background:none;color:#1d1614;font-size:16px;outline-offset:-3px}
+.find input::placeholder{color:#75645f}
+.find button{border:0;background:#1d1614;color:#fff;padding:0 22px;min-height:48px;cursor:pointer;font-weight:700}
+#bot{display:block;width:100%;max-height:740px}
+.hot{cursor:pointer}.hot text{font-size:23px;font-weight:700;fill:#fff}
+.hot line{stroke:#fff;stroke-width:2}.hot circle{fill:#fff;stroke:#1d1614;stroke-width:4}
+.hot rect{fill:transparent}.hot:hover text,.hot[aria-pressed=true] text{text-decoration:underline;text-underline-offset:6px}
+.hot[aria-pressed=true] circle{fill:#1d1614;stroke:#fff}
+.hot:focus-visible{outline:3px solid #fff}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pick button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.pick button:hover{border-color:var(--ink)}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-height:44px;margin-top:14px;color:var(--soft)}
+.stat button{border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.grp{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px 40px;border-top:2px solid var(--ink);padding:24px 0 44px}
+.grp h3{font-size:24px;line-height:1.25;font-weight:900}.grp>div>p{color:var(--soft);margin-top:8px;font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:44px 32px}
+h4{margin:0;font-size:19px;line-height:1.35}h4 span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.part figure{margin:0 0 14px}
+.part a.ph{display:block;aspect-ratio:4/3;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.ph.c img{object-fit:contain;padding:12px}.ph.t img{object-position:50% 12%}.ph.b img{object-position:50% 90%}.ph.z img{transform:scale(2.4)}
+figcaption{font-size:13.5px;line-height:1.5;margin-top:7px;color:var(--soft)}
+figcaption b{color:var(--acc)}figcaption small{display:block;font-size:13px}figcaption a{color:inherit}
+.part .like{font-size:17px;font-weight:700;color:var(--acc);margin:6px 0 4px}
+.part>p{margin:0 0 10px}
+dl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:5px 8px;font-size:14.5px;line-height:1.6}
+dt{color:var(--soft)}
+.none{padding:40px 0;font-size:18px}
+
+.joint{background:var(--pale)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:28px}
+.two h3{font-size:21px}.two p{margin:6px 0 16px}
+.two ol{list-style:none;display:flex;flex-direction:column;gap:3px}
+.two li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:11px 16px;background:var(--bg)}
+.two li:first-child{border-radius:10px 10px 0 0}.two li:last-child{border-radius:0 0 10px 10px;background:var(--hero);color:#fff}
+.lead{max-width:44em;margin-top:12px}
+.loop{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:28px}
+.loop li{background:var(--pale);padding:20px 20px 24px}.loop li:first-child{border-radius:12px 0 0 12px}.loop li:last-child{border-radius:0 12px 12px 0;background:var(--hero);color:#fff}
+.loop b{display:block;font-size:22px;line-height:1.3}.loop i{display:block;font-style:normal;font-weight:700;margin:2px 0 10px}
+.loop button{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:700}
+.bots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.bots figure{margin:0}.bots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;background:#fff;border-radius:10px}
+.bots h3{font-size:19px;margin:12px 0 2px}.bots p{font-size:15px}
+.words{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:28px;font-size:16px}
+.words dt{color:var(--ink);font-weight:900;font-size:19px}.words dd{margin-top:4px}
+footer a{color:#fff}footer{background:var(--deep);color:#fff}footer p{max-width:46em}footer p+p{margin-top:10px}
+@media(max-width:860px){.loop,.bots,.words{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li,.loop li:first-child,.loop li:last-child{border-radius:0}.grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){h1{font-size:34px}nav b{width:100%}nav{column-gap:18px}.words{grid-template-columns:minmax(0,1fr)}.bots{gap:24px 16px}.loop li{padding:16px 14px}.top,.two{grid-template-columns:minmax(0,1fr)}.top{padding-top:12px}#bot{max-height:none}.two li{grid-template-columns:7em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<nav><b>人形机器人部件图鉴</b><a href="#how">它怎么动</a><a href="#parts">部件图鉴</a><a href="#joint">关节拆解</a><a href="#words">名词解释</a></nav>
+<div class="top">
+<div>
+<h1><span>一台人形机器人，</span><span>由哪些部件组成？</span></h1>
+<p>看照片、读比喻，不需要工程背景也能看懂。点机器人身上的部位，看看那里藏着什么。</p>
+<form class="find" id="form" role="search"><input id="q" type="search" placeholder="如：电池、触觉、减速器" aria-label="搜索部件"><button>搜索</button></form>
+</div>
+<svg id="bot" viewBox="0 0 560 760" role="group" aria-label="人形机器人部位图，点击部位筛选部件">
+<defs>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f7efec"/><stop offset="1" stop-color="#d9c5be"/></linearGradient>
+<linearGradient id="k" x1="0" x2="1"><stop offset="0" stop-color="#4b3f3c"/><stop offset="1" stop-color="#1d1614"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54474a"/><stop offset=".5" stop-color="#1d1614"/></linearGradient>
+<g id="limb">
+<path d="M196 196q-34 2-38 40l-4 78q0 14 16 15t19-13l14-74z" fill="url(#w)"/>
+<circle cx="188" cy="212" r="27" fill="url(#k)"/><circle cx="188" cy="212" r="14" fill="url(#w)"/>
+<circle cx="169" cy="334" r="18" fill="url(#k)"/><circle cx="169" cy="334" r="8" fill="#d9c5be"/>
+<path d="M150 346q18 10 37 0l-7 82q-13 8-26 0z" fill="url(#w)"/>
+<rect x="156" y="428" width="22" height="12" rx="4" fill="url(#k)"/>
+<path d="M150 440h33l4 32q-18 8-39 0z" fill="url(#w)"/>
+<g stroke="#1d1614" stroke-width="7" stroke-linecap="round" fill="none"><path d="M152 477l-2 25M161 479v29M170 479l1 28M179 477l3 22M187 452l11 21"/></g>
+<path d="M219 424q-10 60 2 124h46q9-60 6-112z" fill="url(#w)"/>
+<path d="M233 450l3 84" stroke="#d9c5be" stroke-width="3" fill="none"/>
+<circle cx="244" cy="428" r="23" fill="url(#k)"/><circle cx="244" cy="428" r="11" fill="url(#w)"/>
+<rect x="223" y="545" width="43" height="34" rx="15" fill="url(#k)"/><circle cx="244" cy="562" r="8" fill="#d9c5be"/>
+<path d="M221 576q23 12 46 0l-7 98h-29q-12-50-10-98z" fill="url(#w)"/>
+<path d="M238 600v56M251 600v56" stroke="#1d1614" stroke-width="4"/>
+<rect x="232" y="673" width="27" height="17" rx="6" fill="url(#k)"/>
+<path d="M226 690h39q8 14 6 30h-62q0-20 17-30z" fill="url(#w)"/><path d="M207 720h66v9h-66z" fill="#1d1614"/>
+</g>
+</defs>
+<circle cx="280" cy="330" r="262" fill="var(--deep)"/>
+<ellipse cx="292" cy="731" rx="150" ry="14" fill="#5e1505" opacity=".55"/>
+<rect x="264" y="142" width="32" height="34" fill="url(#k)"/>
+<use href="#limb"/><use href="#limb" transform="matrix(-1 0 0 1 560 0)"/>
+<path d="M228 388h104l12 40q-30 28-64 28t-64-28z" fill="url(#k)"/>
+<path d="M203 178q77-22 154 0 12 60-8 124l-20 62h-98l-20-62q-20-64-8-124z" fill="url(#w)"/>
+<path d="M231 364h98l3 26H228z" fill="url(#k)"/>
+<path d="M222 200q58-14 116 0l-6 62q-52 14-104 0z" fill="none" stroke="#d9c5be" stroke-width="3"/>
+<rect x="256" y="288" width="48" height="52" rx="8" fill="url(#k)"/><path d="M284 296l-14 20h10l-4 17 15-22h-10z" fill="#ff8b6d"/>
+<path d="M232 92q0-54 48-54t48 54q0 58-48 58t-48-58z" fill="url(#w)"/>
+<path d="M240 90q0-32 40-32t40 32q0 40-40 40t-40-40z" fill="url(#v)"/>
+<circle cx="264" cy="90" r="6" fill="#ff8b6d"/><circle cx="296" cy="90" r="6" fill="#ff8b6d"/>
+<g id="hots"></g>
+</svg>
+</div></div></header>
+
+<main>
+<section class="band" id="how"><div class="in">
+<h2>迈一步、拿一只杯子，背后有四件事</h2>
+<p class="lead">人形机器人和人很像：先感觉，再判断，然后动起来，同时消耗能量。这个循环每秒重复很多次。</p>
+<ol class="loop">
+<li><b>感觉</b><i>眼睛、内耳和皮肤</i>相机看到杯子，姿态传感器发现身体有点前倾。<br><button data-c="sense">看传感器</button></li>
+<li><b>判断</b><i>大脑和小脑</i>电脑决定去拿杯子，并算出每个关节该怎么动。<br><button data-c="comp">看计算部件</button></li>
+<li><b>行动</b><i>肌肉和关节</i>电机转动，减速器放大力气，腿迈开，手伸出去。<br><button data-c="drive">看驱动部件</button></li>
+<li><b>供能</b><i>心脏和血管</i>电池把电送到全身，也决定它能连续活动多久。<br><button data-c="power">看能源部件</button></li>
+</ol></div></section>
+
+<section class="band joint" id="robots"><div class="in">
+<h2>真实的人形机器人长这样</h2>
+<div class="bots" id="bots"></div></div></section>
+
+<section class="band" id="parts"><div class="in">
+<h2>部件图鉴</h2>
+<div class="pick" id="cats" role="group" aria-label="按类别筛选"></div>
+<div class="stat"><span id="stat" aria-live="polite"></span><button id="clear" hidden>清除筛选</button></div>
+<div id="out"></div>
+</div></section>
+
+<section class="band joint" id="joint"><div class="in">
+<h2>同样是关节，两种拼法</h2>
+<div class="two">
+<div><h3>旋转关节</h3><p>像拧瓶盖：电机转动，直接带着手臂或腿转。常见于肩、肘、腰和髋。</p><ol>
+<li><b>驱动器</b><span>接到指令，控制电流大小</span></li><li><b>无框力矩电机</b><span>转得很快，但力气还小</span></li><li><b>减速器</b><span>转慢一点，力气放大几十倍</span></li><li><b>交叉滚子轴承</b><span>稳稳托住转动的部分</span></li><li><b>编码器</b><span>随时报告转到了哪个角度</span></li><li><b>结果</b><span>手臂抬起来</span></li></ol></div>
+<div><h3>直线关节</h3><p>像小腿肌肉拉脚跟：一根推杆伸缩，带动关节弯曲。可用于膝、踝和前臂。</p><ol>
+<li><b>驱动器</b><span>接到指令，控制电流大小</span></li><li><b>无框力矩电机</b><span>带动螺杆或螺母旋转</span></li><li><b>行星滚柱丝杠</b><span>把转动变成有力的推拉</span></li><li><b>球轴承</b><span>顶住推拉时的反作用力</span></li><li><b>拉压力传感器</b><span>随时报告推了多大力</span></li><li><b>结果</b><span>脚踝蹬地</span></li></ol></div>
+</div></div></section>
+
+<section class="band" id="words"><div class="in">
+<h2>读新闻时常见的几个词</h2>
+<dl class="words">
+<div><dt>自由度</dt><dd>能独立活动的方向有几个。肘部弯伸算一个，肩膀能朝三个方向转就算三个。数字越大，动作越灵活，也越复杂。</dd></div>
+<div><dt>扭矩</dt><dd>拧动东西的力气，单位是牛·米。用一米长的扳手，在末端压上约 100 克的重物，就是大约 1 牛·米。</dd></div>
+<div><dt>减速比</dt><dd>电机转多少圈，关节才转一圈。减速比 100，就是电机转 100 圈关节转 1 圈，速度变慢，力气变大。</dd></div>
+<div><dt>回差</dt><dd>齿轮之间的空隙造成的晃动。反方向转时，要先走完这点空隙才会真正动起来。越小越精准。</dd></div>
+<div><dt>力控</dt><dd>不只控制“移动到哪里”，还控制“用多大力”。有了它，机器人才能擦桌子、握手而不弄坏东西。</dd></div>
+<div><dt>具身智能</dt><dd>有身体的人工智能：不只在屏幕里回答问题，还能感知环境，并用身体完成任务。</dd></div>
+</dl></div></section>
+</main>
+<footer class="band" id="notes"><div class="in">
+<h2>关于这份图鉴</h2><p style="margin-top:14px">用量是行业常见的大致范围，不同机器人差别很大。厂商只是举例，排名不分先后，不代表推荐，也不表示已为某款机器人供货。</p>
+<p>照片来自<a href="https://commons.wikimedia.org/">维基共享资源</a>，已缩小，部分在页面上裁切显示；作者和许可写在每张照片下方。标有“同类示意”的，是原理或用途相近的物品，并非机器人专用部件。</p>
+</div></footer>
+
+<script src="parts.js"></script>
+<script src="photos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R={head:'头部',torso:'躯干',arm:'手臂',hand:'手',leg:'髋与腿',foot:'踝与足'};
+const C={drive:['驱动与执行','机器人的肌肉：把电变成动作。'],trans:['传动与轴承','机器人的关节：把转动变得又慢又有力。'],sense:['感知传感器','眼睛、内耳和皮肤：感知世界，也感知自己。'],comp:['计算与控制','大脑和神经：理解任务，指挥全身。'],power:['能源与散热','心脏和汗腺：供电，也带走热量。'],body:['结构与材料','骨骼和皮肤：撑起全身，还要尽量轻。'],link:['通信与线缆','神经和血管：把信号和电力送到每一处。'],hmi:['交互与安全','表情、声音，以及出问题时停下来的办法。']};
+const cred=h=>`<small>图：<a href="${esc(h.page)}">${esc(h.by)}</a>，${h.licurl?`<a href="${esc(h.licurl)}">${esc(h.lic)}</a>`:'公有领域'}</small>`;
+const P=PARTS;
+const S={q:'',c:'',r:''};
+const esc=s=>s.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const H=[['head',330,80,392,'start'],['torso',318,188,428,'start',160],['arm',169,334,104,'end'],['hand',395,470,448,'start'],['leg',244,562,150,'end'],['foot',322,706,410,'start']];
+$('hots').innerHTML=H.map(([k,x,y,tx,a,ty=y])=>`<g class="hot" id="hot-${k}" data-r="${k}" role="button" tabindex="0" aria-label="${R[k]}"><rect x="${a=='end'?tx-86:tx-4}" y="${ty-26}" width="92" height="52"/><line x1="${x}" y1="${y}" x2="${a=='end'?tx+6:tx-6}" y2="${ty}"/><circle cx="${x}" cy="${y}" r="9"/><text x="${tx}" y="${ty+8}" text-anchor="${a}">${R[k]}</text></g>`).join('');
+$('cats').innerHTML=[['','全部'],...Object.entries(C).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button data-c="${k}">${n}</button>`).join('');
+
+function draw(){
+ const w=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const L=P.filter(p=>(!S.c||p.c==S.c)&&(!S.r||p.r.includes(S.r))&&w.every(t=>[p.n,p.e,p.a,p.d,p.w,p.v,C[p.c][0]].join(' ').toLowerCase().includes(t)));
+ $('out').innerHTML=Object.entries(C).map(([k,[n,d]])=>{
+  const g=L.filter(p=>p.c==k);
+  return g.length?`<section class="grp"><div><h3>${n}</h3><p>${d}</p></div><div class="list">${g.map(p=>{const h=PHOTOS[p.id];return `<article class="part"><figure><a class="ph ${h.fit}" href="${esc(h.page)}"><img src="img/${p.id}.jpg" width="${h.w}" height="${h.h}" loading="lazy" alt="${esc(h.cap)}"></a><figcaption>${h.near?'<b>同类示意</b> ':''}${esc(h.cap)}${cred(h)}</figcaption></figure><h4>${p.n}<span lang="en">${p.e}</span></h4><p class="like">${p.a}</p><p>${p.d}</p><dl><dt>难在哪里</dt><dd>${p.w}</dd><dt>大约用量</dt><dd>${p.q}</dd><dt>谁在做</dt><dd>${p.v}</dd></dl></article>`}).join('')}</div></section>`:''}).join('')||'<p class="none">没有找到匹配的部件。换个关键词，或清除筛选再试。</p>';
+ const f=[S.r&&R[S.r],S.c&&C[S.c][0],S.q.trim()&&`“${esc(S.q.trim())}”`].filter(Boolean);
+ $('stat').innerHTML=`${f.length?f.join(' + ')+'：':''}${L.length} 种部件`;
+ $('clear').hidden=!f.length;
+ document.querySelectorAll('#cats [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==S.c));
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==S.r));
+}
+$('bots').innerHTML=[['r1','ASIMO','本田，2000 年亮相。早期最知名的双足机器人之一，能走路、上下楼梯。'],['r2','Valkyrie','美国航天局，2013 年公布。为危险环境和未来的太空任务研究。'],['r3','Atlas（液压版）','波士顿动力，2013 年公布。靠高压油液驱动，力气大，但结构复杂。'],['r4','Atlas（电动版）','波士顿动力，2024 年公布。改用电机驱动，更安静，也更适合进工厂。']].map(([k,n,t])=>`<figure><img src="img/${k}.jpg" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" loading="lazy" alt="${n} 机器人"><h3>${n}</h3><p>${t}</p><figcaption>${cred(PHOTOS[k])}</figcaption></figure>`).join('');
+document.querySelector('.loop').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.q=$('q').value=S.r='';S.c=b.dataset.c;draw();go()}});
+const go=()=>$('parts').scrollIntoView();
+$('q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+$('form').addEventListener('submit',e=>{e.preventDefault();go()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.c=b.dataset.c;draw()}});
+const hit=e=>{const g=e.target.closest('[data-r]');if(!g)return;e.preventDefault();S.r=S.r==g.dataset.r?'':g.dataset.r;S.c='';S.q=$('q').value='';draw();if(S.r)go()};
+$('hots').addEventListener('click',hit);
+$('hots').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' ')hit(e)});
+$('clear').addEventListener('click',()=>{S.q=S.c=S.r=$('q').value='';draw()});
+const start=d=>{for(const k in S)if(typeof d?.[k]=='string')S[k]=d[k];if(!C[S.c])S.c='';if(!R[S.r])S.r='';$('q').value=S.q;draw()};
+draw();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...S}));
+if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+}
+</script>
+</body>
+</html>
