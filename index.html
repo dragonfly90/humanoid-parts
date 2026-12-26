@@ -77,7 +77,7 @@ dt{color:var(--soft)}
 .bots h3{font-size:19px;margin:12px 0 2px}.bots p{font-size:15px}
 .words{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:28px;font-size:16px}
 .words dt{color:var(--ink);font-weight:900;font-size:19px}.words dd{margin-top:4px}
-footer a{color:#fff}footer{background:var(--deep);color:#fff}footer p{max-width:46em}footer p+p{margin-top:10px}
+footer a{color:#fff}footer{background:var(--deep);color:#fff}footer p{max-width:46em}footer p+p{margin-top:10px}footer h3{margin:26px 0 8px;font-size:19px}
 @media(max-width:860px){.loop,.bots,.words{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li,.loop li:first-child,.loop li:last-child{border-radius:0}.grp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){h1{font-size:34px}nav b{width:100%}nav{column-gap:18px}.words{grid-template-columns:minmax(0,1fr)}.bots{gap:24px 16px}.loop li{padding:16px 14px}.top,.two{grid-template-columns:minmax(0,1fr)}.top{padding-top:12px}#bot{max-height:none}.two li{grid-template-columns:7em minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -174,8 +174,9 @@ footer a{color:#fff}footer{background:var(--deep);color:#fff}footer p{max-width:
 </dl></div></section>
 </main>
 <footer class="band" id="notes"><div class="in">
-<h2>关于这份图鉴</h2><p style="margin-top:14px">用量是行业常见的大致范围，不同机器人差别很大。厂商只是举例，排名不分先后，不代表推荐，也不表示已为某款机器人供货。</p>
+<h2>关于这份图鉴</h2><p style="margin-top:14px">年份、用量和厂商在 2026 年 12 月对照公开资料核对过。写着“公开案例”的用量来自某一款机器人的公开信息或行业分析，换一款可能差别很大；其余是按常见设计作的概括。厂商只是举例，表示查到它生产这类部件或相关芯片、材料，不代表推荐，也不表示已为某款机器人供货。</p>
 <p>照片来自<a href="https://commons.wikimedia.org/">维基共享资源</a>，已缩小，部分在页面上裁切显示；作者和许可写在每张照片下方。标有“同类示意”的，是原理或用途相近的物品，并非机器人专用部件。</p>
+<h3>主要参考资料</h3><p>机器人年份：<a href="https://global.honda/en/ASIMO/history/">本田：ASIMO 历史</a>、<a href="https://spectrum.ieee.org/nasa-jsc-unveils-valkyrie-drc-robot">IEEE Spectrum：Valkyrie</a>、<a href="https://www.darpa.mil/news/2013/atlas-robot-unveiled">DARPA：Atlas 亮相</a>、<a href="https://bostondynamics.com/blog/electric-new-era-for-atlas/">波士顿动力：电动 Atlas</a>。</p><p>关节与用量：<a href="https://humanoid.guide/linear-vs-rotary-actuators-humanoid-joints/">旋转与直线执行器</a>、<a href="https://humanoid.guide/planetary-roller-screws-humanoid-robots/">行星滚柱丝杠</a>、<a href="https://humanoid.guide/bearings-humanoid-robot-joints/">关节轴承</a>、<a href="https://humanoid.guide/six-axis-force-torque-sensors-humanoid-robots/">六维力传感器</a>。</p><p>传感与交互：<a href="https://unitree.com/g1/">宇树 G1 公开参数</a>、<a href="http://doc.aldebaran.com/2-1/family/robots/fsr_robot.html">NAO 足底传感器</a>、<a href="https://connectorsupplier.com/?p=48058">连接器数量</a>。</p>
 </div></footer>
 
 <script src="parts.js"></script>
@@ -205,7 +206,7 @@ function draw(){
  document.querySelectorAll('#cats [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==S.c));
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==S.r));
 }
-$('bots').innerHTML=[['r1','ASIMO','本田，2000 年亮相。早期最知名的双足机器人之一，能走路、上下楼梯。'],['r2','Valkyrie','美国航天局，2013 年公布。为危险环境和未来的太空任务研究。'],['r3','Atlas（液压版）','波士顿动力，2013 年公布。靠高压油液驱动，力气大，但结构复杂。'],['r4','Atlas（电动版）','波士顿动力，2024 年公布。改用电机驱动，更安静，也更适合进工厂。']].map(([k,n,t])=>`<figure><img src="img/${k}.jpg" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" loading="lazy" alt="${n} 机器人"><h3>${n}</h3><p>${t}</p><figcaption>${cred(PHOTOS[k])}</figcaption></figure>`).join('');
+$('bots').innerHTML=[['r1','ASIMO','本田，2000 年亮相。早期最知名的双足机器人之一，能走路、上下楼梯。'],['r2','Valkyrie','美国航天局，2013 年公布。为危险环境和未来的太空任务研究。'],['r3','Atlas（液压版）','波士顿动力，2013 年公布。靠高压油液驱动，2024 年退役。'],['r4','Atlas（电动版）','波士顿动力，2024 年公布。从液压改为电机驱动，面向工厂等实际工作。']].map(([k,n,t])=>`<figure><img src="img/${k}.jpg" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" loading="lazy" alt="${n} 机器人"><h3>${n}</h3><p>${t}</p><figcaption>${cred(PHOTOS[k])}</figcaption></figure>`).join('');
 document.querySelector('.loop').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.q=$('q').value=S.r='';S.c=b.dataset.c;draw();go()}});
 const go=()=>$('parts').scrollIntoView();
 $('q').addEventListener('input',e=>{S.q=e.target.value;draw()});
