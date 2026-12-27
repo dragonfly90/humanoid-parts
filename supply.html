@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人形机器人产业链</title>
+<meta name="claude:search" content="人形机器人产业链与厂家资料页：从材料、部件、关节总成到整机的四段结构图，各环节集中度条形图，公开的供货关系，供应风险，以及可搜索、可按环节和地区筛选的厂家名录，每条附来源。橙红色首屏。Humanoid robot supply chain map, vendor directory, supplier database.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900}
+h1 span{display:inline-block}h2{font-size:clamp(25px,3.2vw,36px);line-height:1.2;font-weight:900}h3{font-size:19px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lead{max-width:46em;margin-top:12px}.soft{color:var(--soft);font-size:14px}
+.hero{background:var(--hero);color:#fff;padding:0 max(5vw,16px) clamp(32px,5vw,60px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px 0}
+nav b{margin-right:auto;font-size:17px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.hero h1{margin-top:clamp(18px,3vw,38px);max-width:17em}.hero .lead{font-size:17px}
+.map{display:grid;grid-template-columns:1.1fr 1.7fr 1fr .8fr;gap:6px;margin-top:32px}
+.map>div{background:#fff;color:#1d1614;padding:18px 34px 20px 30px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.map>div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:20px}
+.map>div:last-child{background:#1d1614;color:#fff}
+.map b{display:block;font-size:20px;font-weight:900}.map small{display:block;font-size:14px;opacity:.8;margin-bottom:8px}
+.map button{display:block;border:0;background:none;padding:0;min-height:44px;text-align:left;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.map .two{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:28px}
+.nums b{display:block;font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:900}.nums span{font-size:15px}
+.bars{margin-top:26px}.bar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+.bar strong{line-height:1.4}.bar i{display:flex;align-items:center;font-style:normal;font-weight:900;font-size:19px;gap:10px}
+.bar i::before{content:"";height:24px;width:calc(var(--v)*.86%);background:var(--acc);border-radius:0 4px 4px 0;flex:none}
+.bar p{grid-column:2;font-size:15px}
+.pale{background:var(--pale)}
+.risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-top:26px}.risk p{margin-top:6px}
+.deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px;margin-top:26px}
+.deals ul{list-style:none;margin-top:8px}.deals li{padding:11px 0;border-top:1px solid var(--line)}.deals li b{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 4px}
+.tools label{display:grid;gap:3px;font-size:14px;color:var(--soft);flex:1 1 160px}.tools label:first-child{flex:2 1 240px}
+.tools input,.tools select{color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;font-size:16px;width:100%}
+.stat{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:44px;color:var(--soft)}
+.stat button{border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}td:nth-child(2),td:nth-child(3),td:last-child{white-space:nowrap}
+footer{background:var(--deep);color:#fff}footer p{max-width:48em;margin-top:12px}
+@media(max-width:900px){.map{grid-template-columns:1fr 1fr}.map>div,.map>div:first-child{clip-path:none;padding:16px 18px;border-radius:10px}}
+@media(max-width:700px){nav b{width:100%}nav{column-gap:18px}.risk,.deals{grid-template-columns:minmax(0,1fr)}.nums{gap:16px}.nums span{font-size:14px}.bar{grid-template-columns:minmax(0,1fr)}.bar p{grid-column:1}
+thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td:first-child{font-size:18px}td:nth-child(2),td:nth-child(3){display:inline;color:var(--soft);font-size:14px}td:nth-child(2)::after{content:" · "}}
+@media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}.map .two{grid-template-columns:1fr 1fr}.nums{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<nav><b>人形机器人产业链</b><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
+<h1><span>钱主要花在关节上，</span><span>风险集中在磁铁和丝杠</span></h1>
+<p class="lead">一台人形机器人从材料到整机要经过四段。点任意环节，直接查看对应厂家。</p>
+<div class="map">
+<div><b>上游</b><small>材料</small><button data-k="mat">磁材、轻量化材料</button></div>
+<div><b>中游</b><small>核心部件</small><div class="two"><button data-k="motor">电机与驱动</button><button data-k="trans">减速器与丝杠</button><button data-k="bear">轴承与制动</button><button data-k="sense">传感器</button><button data-k="chip">计算与芯片</button><button data-k="power">电源与散热</button><button data-k="link">线缆与交互</button></div></div>
+<div><b>总成</b><small>装成可用的模块</small><button data-k="act">关节与灵巧手</button></div>
+<div><b>下游</b><small>品牌与集成</small><button data-k="robot">整机厂</button></div>
+</div>
+<div class="nums">
+<p><b>约 1.3 万台</b><span>2025 年全球出货量，<a href="https://www.ithome.com/0/911/856.htm">Omdia</a></span></p>
+<p><b>约一半</b><span>执行器占物料成本的比例，各家估算为 40%–60%，<a href="https://humanoid.guide/humanoid-actuator-supplier-landscape/">行业汇总</a></span></p>
+<p><b>94%</b><span>中国占全球烧结永磁体产量，2024 年，<a href="https://www.skillings.net/?p=101182">IEA 数据转引</a></span></p>
+</div>
+</div></header>
+<main>
+<section class="band" id="share"><div class="in">
+<h2>哪些环节掌握在少数厂家手里</h2>
+<p class="lead">数字越大，可替换的选择越少。各项的市场范围和年份不同，适合看每个环节自身的集中程度，不宜互相比大小。</p>
+<div class="bars" id="bars"></div>
+</div></section>
+<section class="band pale" id="risk"><div class="in">
+<h2>四个需要盯住的供应风险</h2>
+<div class="risk">
+<div><h3>稀土磁体：出口许可</h3><p>中国 2025 年 4 月起对镝、铽等七种中重稀土及相关磁体实行出口许可，至今有效。特斯拉曾公开表示 Optimus 生产受到影响。2025 年 10 月宣布的扩大管制仍在暂停中，<a href="https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-rare-earth-export-controls-until-january-2027">暂停期到 2027 年 1 月 10 日</a>，届时需要重新确认。</p></div>
+<div><h3>行星滚柱丝杠：精磨产能</h3><p>瑞士厂商长期占优，国内新产线正在快速增加。国产化率说法从约 30% 到 70% 不等，统计口径不统一，采购时应以样件寿命和一致性测试为准。</p></div>
+<div><h3>空心杯电机：绕线工艺</h3><p>欧洲厂商份额约 85%。国产多用半自动绕线，效率和良率受限；国产绕线设备的进展是<a href="https://www.qianzhan.com/analyst/detail/220/260629-cc89acf2.html">关键变量</a>。</p></div>
+<div><h3>产能跑在需求前面</h3><p>2025 年全球只出货约 1.3 万台，而减速器、丝杠和执行器的规划产能都按数十万到上百万计。若整机放量不及预期，部件厂会面临<a href="https://humanoid.guide/humanoid-actuator-supplier-landscape/">过剩和降价</a>。</p></div>
+</div></div></section>
+<section class="band" id="deals"><div class="in">
+<h2>谁给谁供货：公开得很少</h2>
+<p class="lead">多数整机厂不公布供应商，宇树、Apptronik 等还自研关节。下面把当事方公布的和媒体报道的分开列出。</p>
+<div class="deals"><div><h3>当事方已公布</h3><ul id="d1"></ul></div><div><h3>仅见于报道，未获整机厂确认</h3><ul id="d0"></ul></div></div>
+</div></section>
+<section class="band" id="firms" style="padding-top:0"><div class="in">
+<h2>厂家名录</h2>
+<div class="tools"><label>搜索<input id="q" type="search" placeholder="厂家、产品或客户"></label><label>环节<select id="k"></select></label><label>国家或地区<select id="c"></select></label></div>
+<div class="stat"><span id="stat" aria-live="polite"></span><button id="clear" hidden>清除筛选</button><button id="csv">下载当前列表（CSV）</button></div>
+<table><thead><tr><th>厂家</th><th>环节</th><th>总部</th><th>产品</th><th>公开信息</th><th>依据</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+<h2>资料说明</h2>
+<p>整理于 2026 年 12 月。“官网”指厂家官网或公告，“媒体”指新闻和行业网站，“研报”指研究报告或其转述。多数条目依据公开网页摘要整理，没有向厂家核实；份额、产能和订单类数字请以公司公告为准。</p>
+<p>来源之间有冲突的地方：坤维科技的六维力传感器份额，赛迪为 9.2%，睿工业为 53%；三花智控和拓普集团谁做旋转关节、谁做直线关节，各报道说法不一，因此统一列为关节执行器。</p>
+<p>名录不完整，未收录不代表没有相关产品。收录不代表推荐，也不构成投资或采购建议。</p>
+</div></footer>
+<script src="supply.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const G={官:'官网',媒:'媒体',研:'研报'};
+$('bars').innerHTML=SHARES.map(([n,v,w,b,u])=>`<div class="bar"><strong>${n}</strong><i style="--v:${v}">${v}%</i><p>${esc(w)}<br><a class="soft" href="${esc(u)}">${esc(b)}</a></p></div>`).join('');
+for(const f of [1,0])$('d'+f).innerHTML=DEALS.filter(d=>d[3]==f).map(d=>`<li><b>${esc(d[0])} → ${esc(d[1])}</b>${esc(d[2])}，<a href="${esc(d[4])}">来源</a></li>`).join('');
+const opt=(a,t)=>`<option value="">${t}</option>`+a.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');
+const cs={};for(const f of FIRMS)cs[f.c]=(cs[f.c]||0)+1;
+$('k').innerHTML=opt(Object.entries(LINKS),'全部环节');
+$('c').innerHTML=opt(Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([c,n])=>[c,`${c}（${n}）`]),'全部');
+const get=()=>{const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);return FIRMS.filter(f=>(!$('k').value||f.k==$('k').value)&&(!$('c').value||f.c==$('c').value)&&w.every(t=>[f.n,f.p,f.i,f.c,LINKS[f.k]].join(' ').toLowerCase().includes(t)))};
+const draw=()=>{const L=get();
+ $('rows').innerHTML=L.map(f=>`<tr><td>${esc(f.n)}</td><td>${LINKS[f.k]}</td><td>${esc(f.c)}</td><td>${esc(f.p)}</td><td>${esc(f.i)}</td><td><a href="${esc(f.u)}">${G[f.g]}</a></td></tr>`).join('')||'<tr><td colspan="6">没有匹配的厂家。换个关键词，或清除筛选再试。</td></tr>';
+ $('stat').textContent=`${L.length} 家厂商`;$('clear').hidden=!($('q').value||$('k').value||$('c').value)};
+for(const i of ['q','k','c'])$(i).addEventListener('input',draw);
+$('clear').addEventListener('click',()=>{$('q').value=$('k').value=$('c').value='';draw()});
+document.querySelector('.map').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=$('c').value='';$('k').value=b.dataset.k;draw();$('firms').scrollIntoView()}});
+$('csv').addEventListener('click',()=>{const r=[['厂家','环节','总部','产品','公开信息','依据','来源'],...get().map(f=>[f.n,LINKS[f.k],f.c,f.p,f.i,G[f.g],f.u])].map(a=>a.map(s=>`"${s.replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r],{type:'text/csv'}));a.download='humanoid-suppliers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
+draw();
+}
+</script>
+</body>
+</html>
