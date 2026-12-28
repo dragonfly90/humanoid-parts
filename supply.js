@@ -1,6 +1,6 @@
 // 产业链版数据。
 // 环节：mat 材料 | motor 电机与驱动 | trans 减速器与丝杠 | bear 轴承与制动 | sense 传感器 | chip 计算与芯片 | power 电源与散热 | link 线缆与交互 | act 关节与灵巧手 | robot 整机
-// 依据：官 = 厂家官网或公告；媒 = 媒体或行业网站；研 = 研究报告或其转述
+// 依据：官 = 厂家官网或公告；媒 = 媒体或行业网站；研 = 研究报告或其转述；视 = 小红书视频整理，未找到其他佐证
 const LINKS={mat:'材料',motor:'电机与驱动',trans:'减速器与丝杠',bear:'轴承与制动',sense:'传感器',chip:'计算与芯片',power:'电源与散热',link:'线缆与交互',act:'关节与灵巧手',robot:'整机'};
 const HG='https://humanoid.guide/humanoid-actuator-supplier-landscape/';
 const K36='https://www.36kr.com/p/4052425916536450';
@@ -8,6 +8,7 @@ const HD='https://finance.ifeng.com/c/8ydyfzeB4k9';
 const QZ='https://www.qianzhan.com/analyst/detail/220/260629-cc89acf2.html';
 const SCR='https://pdf.dfcfw.com/pdf/H3_AP202506271698187795_1.pdf';
 const OM='https://www.cls.cn/detail/2252663';
+const XHS='https://www.rednote.com/discovery/item/6b2fddad000000000c00cea2';
 // 厂家 | 环节 | 国家或地区 | 产品 | 公开信息 | 来源 | 依据
 const FIRMS=`
 金力永磁|mat|中国|钕铁硼磁体、磁组件|2026 年前三季度机器人与工业伺服电机业务收入 4.28 亿元；人形机器人磁组件为小批量交付|https://stock.10jqka.com.cn/20261210/c682719413.shtml|媒
@@ -25,7 +26,7 @@ Carl Stahl|mat|德国|微型钢丝绳|提供灵巧手腱绳组件|https://humano
 Vibram|mat|意大利|橡胶脚掌|与 Agility 共同设计 Digit 脚垫|https://www.agilityrobotics.com/videos/vibram-x-agility-robotics|官
 Kollmorgen|motor|美国|无框力矩电机|关节电机的传统高端供应商|https://www.kollmorgen.com/en-us/products/motors/direct-drive/tbm2g-series-frameless|官
 TQ-RoboDrive|motor|德国|无框力矩电机|技术源自德国航空航天中心|https://tq-group.com/en/products/tq-robodrive|官
-步科股份|motor|中国|无框力矩电机、驱动器|调研纪要称 2026 年前三季度出货约 22 万台|https://news.10jqka.com.cn/20261211/c682791005.shtml|媒
+步科股份|motor|中国|无框力矩电机、驱动器|2026 年前三季度机器人行业收入约 4.24 亿元，占营收 56.55%（含移动和协作机器人）；无框力矩电机出货约 22 万台|https://stock.10jqka.com.cn/20261109/c681604496.shtml|媒
 maxon|motor|瑞士|空心杯电机、无框电机|Reachy 2 关节中有公开记录|${HG}|媒
 FAULHABER|motor|德国|空心杯电机|与 maxon 同为欧洲主要供应商|${QZ}|研
 鸣志电器|motor|中国|空心杯电机|国产主要厂商之一|${QZ}|研
@@ -34,17 +35,17 @@ Elmo|motor|以色列|伺服驱动器|展示多轴小型驱动方案|https://cont
 Synapticon|motor|德国|关节驱动器|官网有人形机器人专页|https://www.synapticon.com/en/applications/humanoids|官
 Copley Controls|motor|美国|微型伺服驱动器|可装入机器人关节|https://www.therobotreport.com/copley-controls-releases-nano-servo-drives-for-mobile-robots/|媒
 Harmonic Drive|trans|日本|谐波减速器|全球龙头，2025 年产能约 214 万台|https://humanoid.guide/humanoid-joint-actuator-cost/|媒
-绿的谐波|trans|中国|谐波减速器|2025 年销量约 42.5 万台；据报道供货智元、优必选|${HG}|媒
+绿的谐波|trans|中国|谐波减速器|2026 年前三季度营收 5.91 亿元，同比增长 45.30%，人形机器人收入未单列；据报道供货智元、优必选|https://m.gelonghui.com/news/5344485|研
 来福谐波|trans|中国|谐波减速器|2025 年中国机器人谐波出货第二，约 21.4%|${HD}|媒
 Nabtesco|trans|日本|谐波减速器、关节执行器|提供人形机器人关节用产品|https://humanoidroboticstechnology.com/articles/nabtesco-compact-precision-drives-for-humanoid-robots/|媒
 Neugart|trans|德国|行星减速器|精密行星减速器厂商|https://m.gelonghui.com/p/5452572|研
 纽氏达特|trans|中国|行星减速器|国产主要厂商之一|https://m.gelonghui.com/p/5452572|研
-中大力德|trans|中国|行星减速器|国产主要厂商之一|https://m.gelonghui.com/p/5452572|研
+中大力德|trans|中国|行星减速器、智能执行单元|2026 年上半年精密减速器收入约 1.3 亿元，智能执行单元约 2.5 亿元|https://m.gelonghui.com/news/5304069|研
 GSA / Rollvis|trans|瑞士|行星滚柱丝杠|2023 年在中国市场合计约 56%；据报道是 Tesla（特斯拉）Optimus 早期来源|${SCR}|研
 Ewellix|trans|瑞典|行星滚柱丝杠|2022 年起属舍弗勒|https://humanoid.guide/planetary-roller-screws-humanoid-robots/|媒
 南京工艺|trans|中国|行星滚柱丝杠|较早布局的国产厂商|${SCR}|研
-五洲新春|trans|中国|行星滚柱丝杠、轴承|据报道为反向式丝杠供应商|https://humanoid.guide/planetary-roller-screws-humanoid-robots/|媒
-双林股份|trans|中国|行星滚柱丝杠、直线关节|2026 年 1 月报道称已开始量产|https://humanoid.guide/planetary-roller-screws-humanoid-robots/|媒
+五洲新春|trans|中国|行星滚柱丝杠、轴承|2026 年上半年机器人零部件收入约 2000 万元，处于客户验证和小批量交付阶段|https://data.eastmoney.com/report/info/AP202609011828885971.html|研
+双林股份|trans|中国|反向式行星滚柱丝杠、直线关节|小红书视频称已获定点、处于小批量阶段；另有报道称 2025 年 6 月交付首批样品，尚未获正式定点|https://xueqiu.com/1552777661/360756924|媒
 新剑传动|trans|中国|行星滚柱丝杠|据报道在建年产百万根产线|https://humanoid.guide/planetary-roller-screws-humanoid-robots/|媒
 KSS|trans|日本|微型滚珠丝杠|轴径小至 1.8 毫米|https://www.directindustry.com/prod/kss/product-25921-379071.html|媒
 NSK|trans|日本|微型滚珠丝杠、轴承|灵巧手用丝杠计划 2027 年上市|https://www.nsk.com/content/dam/nsk/common/virtualexpo/robot/pdf/10_Extra_Small_Ball_Screws_EN.pdf|官
@@ -109,7 +110,7 @@ Beckhoff|link|德国|EtherCAT 控制与通信|用于 Dexterity 的双臂机器�
 Samsung Display|link|韩国|OLED 面部显示屏|展示过人形机器人头部屏幕|https://www.koreaherald.com/article/10817979|媒
 LG Display|link|韩国|OLED 面部显示屏|展示过人形机器人屏幕|https://www.koreatimes.co.kr/path/A2026121311190003774|媒
 三花智控|act|中国|关节执行器总成|据报道为 Tesla（特斯拉）Optimus 供应商，未获确认|${HG}|媒
-拓普集团|act|中国|关节执行器、灵巧手电机|据报道为 Tesla（特斯拉）Optimus 供应商，未获确认|${HG}|媒
+拓普集团|act|中国|关节执行器、灵巧手电机|2026 年上半年机器人执行器收入约 1405 万元，同比增长 83.43%；据报道为 Tesla（特斯拉）Optimus 供应商，未获确认|https://www.cls.cn/detail/2466856|媒
 泉智博|act|中国|一体化关节模组|智元参投；称客户含智元、乐聚、松延动力|https://finance.eastmoney.com/a/202607033793932654.html|媒
 Schaeffler|act|德国|关节执行器、轴承、丝杠|英国 Humanoid 的优先供应商；与 Neura 合作|https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/|官
 Hyundai Mobis|act|韩国|关节执行器|签约为 Atlas 量产供货|${HG}|媒
@@ -126,6 +127,44 @@ Agility Robotics|robot|美国|人形机器人|舍弗勒为少数股东|https://h
 Apptronik|robot|美国|人形机器人|自研直线执行器|${HG}|媒
 Neura Robotics|robot|德国|人形机器人|与舍弗勒共同开发关键部件|https://heise.de/-11068017|媒
 Humanoid|robot|英国|人形机器人|舍弗勒为其优先执行器供应商|${HG}|媒
+恒立液压|trans|中国|行星滚柱丝杠、电动缸|小红书视频称已取得北美客户丝杠及电机加工份额并稳定交付，未找到公司公告佐证|${XHS}|视
+北特科技|trans|中国|行星滚柱丝杠、滚珠丝杠|机器人收入未单列|${XHS}|视
+贝斯特|trans|中国|行星滚柱丝杠|2026 年上半年样品收入 22.30 万元，约占营收 0.03%，仍在样品阶段|https://stcn.com/article/detail/3998673.html|媒
+雷赛智能|motor|中国|无框力矩电机、关节模组、灵巧手|2026 年无框力矩电机在手订单超过 100 万台，公司预计全年交付 80 万至 90 万台；机器人业务约占营收一成|https://wallstreetcn.com/articles/3783774|媒
+卧龙电驱|motor|中国|电机、关节模组、灵巧手|2026 年上半年机器人组件及系统收入 3.25 亿元，占营收 4.35%（含工业机器人）|https://www.cls.cn/detail/2475480|媒
+昊志机电|motor|中国|主轴、转台、机器人功能部件|2026 年上半年机器人核心功能部件收入 1725.91 万元，约占营收 1.5%；增长主要来自主轴|https://stcn.com/article/detail/4030865.html|媒
+伟创电气|motor|中国|空心杯电机、无框力矩电机、低压伺服|2026 年上半年具身智能收入约 0.3 亿元，同比增长 344%|https://data.eastmoney.com/report/info/AP202608261828447435.html|研
+拓邦股份|motor|中国|空心杯电机及模组|2026 年 3 月称收到小批试产订单，预计下半年批量供货；小红书视频称已批量交付|https://news.10jqka.com.cn/20260303/c675050465.shtml|媒
+鼎智科技|motor|中国|空心杯电机、线性执行器、旋转关节模组|2026 年上半年直流电机及组件收入 4023.65 万元，其中机器人项目占 38%，已由送样转为批量生产|https://data.eastmoney.com/report/info/AP202609021828916693.html|研
+江苏雷利|motor|中国|空心杯电机、精密齿轮箱、丝杆|2026 年上半年机器人零部件收入 1784 万元，占营收 0.77%；空心杯电机处于送样和小批量阶段|https://wap.eastmoney.com/a/202609123872722236.html|媒
+长盈精密|act|中国|人形机器人精密零组件|2026 年上半年交付零组件约 86 万件，1 至 8 月超过 110 万件|https://finance.eastmoney.com/a/202609053866029425.html|媒
+双环传动|trans|中国|精密齿轮、减速器|机器人减速器收入未单列|${XHS}|视
+国茂股份|trans|中国|减速机、传动设备|人形机器人收入未披露|${XHS}|视
+丰立智能|trans|中国|小模数齿轮、谐波减速器|2025 年精密减速器及零部件收入 1.43 亿元，占营收 28.56%；2026 年上半年公司亏损|https://wap.stockstar.com/detail/RB2026090200023104|媒
+安培龙|sense|中国|六维力、力矩、拉压力传感器|2026 年 9 月称部分机器人客户已批量交付，收入占比较低|https://www.caiwennews.com/article/1635210.shtml|媒
+柯力传感|sense|中国|称重与力传感器|通过投资灵巧手企业推进传感融合|${XHS}|视
+东华测试|sense|中国|六维力传感器|公司称处于小批量试制阶段，采用人工贴片|https://www.jiemian.com/article/11997828.html|媒
+凌云股份|sense|中国|汽车零部件、六维力传感器|传感器的机器人收入未单列|${XHS}|视
+华培动力|sense|中国|六维力传感器、关节模组|由子公司布局，相关产品尚未形成收入|${XHS}|视
+中科创达|chip|中国|智能系统、机器人算力平台|推出面向人形机器人的算力平台|${XHS}|视
+瑞芯微|chip|中国|端侧 SoC、AI 协处理器|人形机器人收入未单列|${XHS}|视
+全志科技|chip|中国|机器人 SoC|目前主要用于扫地机器人，不是人形机器人|https://www.fxbaogao.com/detail/5325517|媒
+云天励飞|chip|中国|AI 推理芯片|可用于服务机器人|${XHS}|视
+寒武纪|chip|中国|AI 芯片|人形机器人收入未披露|${XHS}|视
+长盛轴承|bear|中国|自润滑轴承|2026 年 7 月公告称具身智能零部件收入占主营不足 1%|https://stock.10jqka.com.cn/20260703/c677938671.shtml|媒
+苏轴股份|bear|中国|滚针轴承|机器人收入未单列|${XHS}|视
+力星股份|bear|中国|轴承钢球、滚子、陶瓷球|机器人收入未单列|${XHS}|视
+南方精工|bear|中国|精密轴承、单向离合器|机器人收入未单列|${XHS}|视
+爱柯迪|mat|中国|铝合金结构件|2026 年上半年获具身智能结构件新业务约 5 亿元（全生命周期），部分项目小批量交付|https://m.gelonghui.com/news/5309155|研
+旭升集团|mat|中国|执行器壳体、躯干和胸腔结构件|2026 年 9 月称处于样件交付、验证和小批量准备阶段，规模较小|https://stock.10jqka.com.cn/20260908/c679694589.shtml|媒
+肇民科技|mat|中国|PEEK、PPS 精密注塑件|2026 年 11 月称多款人形机器人零件正逐步量产，营收占比较小|https://wap.eastmoney.com/a/202611123929794317.html|媒
+文灿股份|mat|中国|铝合金压铸结构件|机器人收入未披露|${XHS}|视
+中研股份|mat|中国|PEEK 材料|机器人应用仍需客户验证，收入未单列|${XHS}|视
+汇川技术|motor|中国|伺服电机、关节模组、编码器|小红书视频称部分产品已向头部客户批量交付，收入规模较小|${XHS}|视
+禾川科技|motor|中国|伺服、编码器、关节模组、灵巧手|2026 年 9 月称人形机器人零部件已有订单，但规模不大|https://finance.eastmoney.com/a/202609183878661340.html|媒
+埃斯顿|motor|中国|工业机器人、伺服系统|人形机器人收入未单列|${XHS}|视
+信捷电气|motor|中国|伺服、PLC、运动控制|人形机器人收入未单列|${XHS}|视
+奥普光电|sense|中国|编码器、光电测控|编码器和机器人收入未单列|${XHS}|视
 `.trim().split('\n').map(l=>{const [n,k,c,p,i,u,g]=l.split('|');return{n,k,c,p,i,u,g}});
 
 // 集中度：名称 | 百分比 | 谁占 | 口径 | 来源
@@ -153,3 +192,6 @@ const DEALS=[
 ['GSA / Rollvis','Tesla','Optimus 早期的滚柱丝杠',0,HG],
 ['泉智博','智元、乐聚等','一体化关节模组',0,'https://finance.eastmoney.com/a/202607033793932654.html']
 ];
+
+// 成本占比（价值量）：部件 | 约占 %。来源为小红书视频整理的产业链常见估算，合计 105%，部分重叠
+const COSTS=[['行星滚柱丝杠',20],['无框力矩电机',16],['灵巧手总成',14],['谐波减速器',14],['六维力（力矩）传感器',11],['空心杯电机',9],['AI 芯片与控制器',7],['精密轴承',5],['轻量化结构件',5],['编码器',4]];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>人形机器人产业链</title>
-<meta name="claude:search" content="人形机器人产业链与厂家资料页：从材料、部件、关节总成到整机的四段结构图，各环节集中度条形图，公开的供货关系，供应风险，以及可搜索、可按环节和地区筛选的厂家名录，每条附来源。橙红色首屏。Humanoid robot supply chain map, vendor directory, supplier database.">
+<meta name="claude:search" content="人形机器人产业链与厂家资料页：从材料、部件、关节总成到整机的四段结构图，各部件成本占比和各环节集中度条形图，公开的供货关系，供应风险，以及可搜索、可按环节和地区筛选的厂家名录，每条附来源。橙红色首屏。Humanoid robot supply chain map, vendor directory, supplier database.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
@@ -59,7 +59,7 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 </head>
 <body>
 <header class="hero"><div class="in">
-<nav><b>人形机器人产业链</b><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
+<nav><b>人形机器人产业链</b><a href="#cost">成本</a><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
 <h1><span>钱主要花在关节上，</span><span>风险集中在磁铁和丝杠</span></h1>
 <p class="lead">一台人形机器人从材料到整机要经过四段。点任意环节，直接查看对应厂家。</p>
 <div class="map">
@@ -75,6 +75,12 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 </div>
 </div></header>
 <main>
+<section class="band" id="cost" style="padding-bottom:0"><div class="in">
+<h2>钱花在哪些部件上</h2>
+<p class="lead">丝杠和无框力矩电机合计超过三分之一。这是一组<a href="https://www.rednote.com/discovery/item/6b2fddad000000000c00cea2">小红书视频（MyN研学）</a>整理的产业链估算，不是厂家公布的成本，实际随机型和产量变化。</p>
+<div class="bars" id="costs"></div>
+<p class="soft" style="margin-top:14px">各项相加为 105%，因为来源是逐项估算，而且灵巧手里已包含空心杯电机和微型丝杠。适合看相对大小，不宜直接相加。电池、整机装配等未列入。</p>
+</div></section>
 <section class="band" id="share"><div class="in">
 <h2>哪些环节掌握在少数厂家手里</h2>
 <p class="lead">数字越大，可替换的选择越少。各项的市场范围和年份不同，适合看每个环节自身的集中程度，不宜互相比大小。</p>
@@ -102,8 +108,8 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 </main>
 <footer class="band"><div class="in">
 <h2>资料说明</h2>
-<p>整理于 2026 年 12 月。“官网”指厂家官网或公告，“媒体”指新闻和行业网站，“研报”指研究报告或其转述。多数条目依据公开网页摘要整理，没有向厂家核实；份额、产能和订单类数字请以公司公告为准。</p>
-<p>来源之间有冲突的地方：坤维科技的六维力传感器份额，赛迪为 9.2%，睿工业为 53%；三花智控和拓普集团谁做旋转关节、谁做直线关节，各报道说法不一，因此统一列为关节执行器。</p>
+<p>整理于 2026 年 12 月。“官网”指厂家官网或公告，“媒体”指新闻和行业网站，“研报”指研究报告或其转述，“视频”指只见于小红书视频（MyN研学）的整理，没有找到其他佐证；网页打开该链接可能提示无法浏览，可在小红书搜索“人形机器人成本拆解 MyN研学”。多数条目依据公开网页摘要整理，没有向厂家核实；份额、产能和订单类数字请以公司公告为准。</p>
+<p>来源之间有冲突的地方：坤维科技的六维力传感器份额，赛迪为 9.2%，睿工业为 53%；三花智控和拓普集团谁做旋转关节、谁做直线关节，各报道说法不一，因此统一列为关节执行器；双林股份的丝杠是否已获定点、拓邦股份是否已批量交付，视频与其他公开信息说法不同，名录里同时列出。</p>
 <p>名录不完整，未收录不代表没有相关产品。收录不代表推荐，也不构成投资或采购建议。</p>
 </div></footer>
 <script src="supply.js"></script>
@@ -111,8 +117,9 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
-const G={官:'官网',媒:'媒体',研:'研报'};
+const G={官:'官网',媒:'媒体',研:'研报',视:'视频'};
 $('bars').innerHTML=SHARES.map(([n,v,w,b,u])=>`<div class="bar"><strong>${n}</strong><i style="--v:${v}">${v}%</i><p>${esc(w)}<br><a class="soft" href="${esc(u)}">${esc(b)}</a></p></div>`).join('');
+$('costs').innerHTML=COSTS.map(([n,v])=>`<div class="bar"><strong>${n}</strong><i style="--v:${v*4}">${v}%</i></div>`).join('');
 for(const f of [1,0])$('d'+f).innerHTML=DEALS.filter(d=>d[3]==f).map(d=>`<li><b>${esc(d[0])} → ${esc(d[1])}</b>${esc(d[2])}，<a href="${esc(d[4])}">来源</a></li>`).join('');
 const opt=(a,t)=>`<option value="">${t}</option>`+a.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');
 const cs={};for(const f of FIRMS)cs[f.c]=(cs[f.c]||0)+1;
