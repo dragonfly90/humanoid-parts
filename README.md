@@ -17,6 +17,7 @@ python3 -m http.server 8765
 - `index.html`：页面、样式和交互
 - `parts.js`：部件文字内容
 - `supply.html`、`supply.js`：产业链版页面和厂家数据，每条附来源
+- `market.js`：出货量、市值和业绩，市值为 2026-12-31 数据，需手动更新
 - `photos.js`：照片的图注、作者和许可
 - `img/`：照片，文件名对应 `parts.js` 里的编号
 
