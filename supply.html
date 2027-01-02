@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>人形机器人产业链</title>
-<meta name="claude:search" content="人形机器人产业链与厂家资料页：从材料、部件、关节总成到整机的四段结构图，主要整机厂出货量对比、上市公司市值与业绩表，各部件成本占比和各环节集中度条形图，公开的供货关系，供应风险，以及可搜索、可按环节和地区筛选的厂家名录，每条附来源。橙红色首屏。Humanoid robot supply chain map, vendor directory, supplier database.">
+<meta name="claude:search" content="人形机器人产业链与厂家资料页：从材料、部件、关节总成到整机的四段结构图，主要整机厂出货量与盈利对比、上市公司市值与利润表，各部件成本占比和各环节集中度条形图，公开的供货关系，供应风险，以及可搜索、可按环节和地区筛选的厂家名录，每条附来源。橙红色首屏。Humanoid robot supply chain map, vendor directory, supplier database.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
@@ -52,18 +52,18 @@ td:first-child{font-weight:700}td:nth-child(2),td:nth-child(3),td:last-child{whi
 footer{background:var(--deep);color:#fff}footer p{max-width:48em;margin-top:12px}
 .t2{margin-top:18px}.t2 td:nth-child(n){white-space:normal}.t2 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .t2 th button{border:0;background:none;padding:0;min-height:44px;color:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.t2 th[aria-sort] button{color:var(--ink);font-weight:700}
-.sub{margin-top:44px}.more{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:46px;padding:0 18px;margin-top:16px;cursor:pointer}.tools .sorter{display:none}
+.t2 td small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.t2 td.neg{color:var(--acc)}#makers td:first-child{white-space:nowrap}.sub{margin-top:44px}.more{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:46px;padding:0 18px;margin-top:16px;cursor:pointer}.tools .sorter{display:none}
 @media(max-width:900px){.map{grid-template-columns:1fr 1fr}.map>div,.map>div:first-child{clip-path:none;padding:16px 18px;border-radius:10px}}
 @media(max-width:700px){nav b{width:100%}nav{column-gap:18px}.risk,.deals{grid-template-columns:minmax(0,1fr)}.nums{gap:16px}.nums span{font-size:14px}.bar{grid-template-columns:minmax(0,1fr)}.bar p{grid-column:1}
 thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td:first-child{font-size:18px}td:nth-child(2),td:nth-child(3){display:inline;color:var(--soft);font-size:14px}td:nth-child(2)::after{content:" · "}}
-@media(max-width:700px){.t2 td:nth-child(n){display:flex;gap:12px;justify-content:space-between;text-align:right;font-size:15px;color:var(--ink);white-space:normal}.t2 td:nth-child(n)::after{content:none}.t2 td[data-l]::before{content:attr(data-l);color:var(--soft);flex:none;text-align:left}.t2 td:first-child{font-size:18px;text-align:left}.t2 td:empty{display:none}.tools .sorter{display:grid}}
+@media(max-width:700px){.t2 td:nth-child(n){display:flex;gap:12px;justify-content:space-between;text-align:right;font-size:15px;color:var(--ink);white-space:normal}.t2 td:nth-child(n)::after{content:none}.t2 td[data-l]::before{content:attr(data-l);color:var(--soft);flex:none;text-align:left}.t2 td:first-child{display:block;font-size:18px;text-align:left}.t2 td.neg:nth-child(n){color:var(--acc)}.t2 td:empty{display:none}.tools .sorter{display:grid}}
 @media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}.map .two{grid-template-columns:1fr 1fr}.nums{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="in">
-<nav><b>人形机器人产业链</b><a href="#cost">成本</a><a href="#market">出货与市值</a><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
+<nav><b>人形机器人产业链</b><a href="#cost">成本</a><a href="#market">出货、市值、利润</a><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
 <h1><span>钱主要花在关节上，</span><span>风险集中在磁铁和丝杠</span></h1>
 <p class="lead">一台人形机器人从材料到整机要经过四段。点任意环节，直接查看对应厂家。</p>
 <div class="map">
@@ -86,20 +86,21 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 <p class="soft" style="margin-top:14px">各项相加为 105%，因为来源是逐项估算，而且灵巧手里已包含空心杯电机和微型丝杠。适合看相对大小，不宜直接相加。电池、整机装配等未列入。</p>
 </div></section>
 <section class="band" id="market" style="padding-bottom:0"><div class="in">
-<h2>主要厂家的出货量和市值</h2>
+<h2>主要厂家的出货量、市值和利润</h2>
 <h3 class="sub" style="margin-top:26px">整机：智元和宇树领先</h3>
 <p class="lead">2026 年三季度前五名都是中国厂商，合计占 85%。各机构对“人形机器人”的定义不同，同一家公司的数字可能差几倍，所以逐条标明出处。</p>
-<table class="t2"><thead><tr><th>厂家</th><th>2025 年出货</th><th>2026 年上半年出货</th><th class="n">三季度份额</th><th>市值或估值</th><th>来源</th></tr></thead><tbody id="makers"></tbody></table>
+<table class="t2"><thead><tr><th>厂家</th><th>2025 年出货</th><th>2026 年上半年出货</th><th class="n">三季度份额</th><th>市值或估值</th><th>盈利</th><th>来源</th></tr></thead><tbody id="makers"></tbody></table>
 <p class="soft" style="margin-top:12px">三季度份额均来自 <a href="https://finance.sina.com.cn/tech/roll/2026-12-09/doc-inkcpaus5694475.shtml">Counterpoint</a>。未标明机构的上半年数字来自 TheRoboRadar 榜单。空白表示没有查到。SAG 指 Smart Analytics Global。</p>
 <h3 class="sub">部件：公开数量的厂家不多</h3>
 <p class="lead">统计时间和产品范围各不相同，只能看量级，不能排名。</p>
 <table class="t2"><thead><tr><th>厂家</th><th>部件</th><th class="n">数量</th><th>时间与口径</th><th>来源</th></tr></thead><tbody id="partsout"></tbody></table>
-<h3 class="sub">上市公司：市值与业绩</h3>
-<p class="lead">市值和营收是整个公司的，不是机器人业务的。宁德时代、英伟达这类公司，机器人只占很小一部分。</p>
+<h3 class="sub">上市公司：芯片最赚钱，电机和减速器净利率约 9%</h3>
+<p class="lead">按环节取中位数：计算与芯片净利率 28.2%，电机与驱动 9.6%，减速器与丝杠 9.1%，传感器 6.0%。所有数字都是整个公司的，不是机器人业务的，多数公司没有单独公布机器人利润。</p>
 <div class="tools"><label style="flex:0 1 300px">环节<select id="mk"></select></label><label class="sorter">排序<select id="msort"></select></label></div>
 <table class="t2"><thead><tr id="mhead"></tr></thead><tbody id="stocks"></tbody></table>
 <button class="more" id="mmore"></button>
-<p class="soft" style="margin-top:12px">市值取自 2026 年 12 月 31 日<a href="https://gu.qq.com/">腾讯证券</a>行情，A 股、港股为收盘，美股为盘中；日本、德国、韩国公司为 <a href="https://companiesmarketcap.com/">CompaniesMarketCap</a> 的 12 月数据，以美元计。按欧洲央行汇率折合人民币。营收和归母净利润为 2026 年前三季度，来自<a href="https://data.eastmoney.com/bbsj/">东方财富</a>，只收录 A 股。仅供了解行业，不构成投资建议。</p>
+<p class="soft" style="margin-top:12px">金额单位都是亿元人民币，外币按欧洲央行 2026 年 12 月 31 日汇率折算。营收和利润为 2026 年前三季度，期间不同的在厂家名下注明。净利润指归属于母公司股东的部分；扣非净利润剔除投资收益、政府补助等一次性项目，只有 A 股公司披露。例如五洲新春净利润 9.83 亿元，主要是所持洛轴股份上市后的<a href="https://wap.eastmoney.com/a/202610283911420312.html">浮盈</a>，扣非只有 0.70 亿元。空白表示没有查到或不适用。</p>
+<p class="soft" style="margin-top:8px">市值取自 2026 年 12 月 31 日<a href="https://gu.qq.com/">腾讯证券</a>行情，A 股、港股为收盘，美股为盘中；日本、德国、韩国公司为 <a href="https://companiesmarketcap.com/">CompaniesMarketCap</a> 的 12 月数据。业绩来自<a href="https://data.eastmoney.com/bbsj/">东方财富</a>，Harmonic Drive 来自<a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf">公司财报</a>，Hyundai Mobis 来自 <a href="https://stockhub.kr/en/insights/view_1793322819711_pf614btjj-hyundai-mobis-2026q3-earnings">StockHub</a>。仅供了解行业，不构成投资建议。</p>
 </div></section>
 <section class="band" id="share"><div class="in">
 <h2>哪些环节掌握在少数厂家手里</h2>
@@ -160,14 +161,15 @@ const S=Object.fromEntries(STOCKS.map(s=>[s[0],s])),kind=Object.fromEntries(FIRM
 const num=(v,d=0)=>v==null?'':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
 const td=(l,v,c='')=>`<td data-l="${l}"${c&&` class="${c}"`}>${v}</td>`,cell=(l,v,c)=>v?td(l,v,c):`<td${c?` class="${c}"`:''}></td>`;
 const cap=n=>{const s=S[n];return `市值约 ${num(s[4])} 亿元`+(s[3]=='元'?'':`（${num(s[2])} 亿${s[3]}）`)};
-$('makers').innerHTML=MAKERS.map(([n,a,b,q,v,u])=>`<tr><td>${esc(n)}</td>${cell('2025 年',esc(a))}${cell('2026 上半年',esc(b))}${cell('三季度份额',q,'n')}${cell('市值或估值',v[0]=='@'?cap(v.slice(1)):esc(v))}${td('来源','<span>'+u.map(([t,h])=>`<a href="${esc(h)}">${esc(t)}</a>`).join('、')+'</span>')}</tr>`).join('');
+$('makers').innerHTML=MAKERS.map(([n,a,b,q,v,g,u])=>`<tr><td>${esc(n)}</td>${cell('2025 年',esc(a))}${cell('2026 上半年',esc(b))}${cell('三季度份额',q,'n')}${cell('市值或估值',v[0]=='@'?cap(v.slice(1)):esc(v))}${cell('盈利',esc(g))}${td('来源','<span>'+u.map(([t,h])=>`<a href="${esc(h)}">${esc(t)}</a>`).join('、')+'</span>')}</tr>`).join('');
 $('partsout').innerHTML=PARTS_OUT.map(([n,p,q,w,u])=>`<tr><td>${esc(n)}</td>${td('部件',p)}${td('数量',q,'n')}${td('口径',esc(w))}${td('来源',`<a href="${esc(u)}">来源</a>`)}</tr>`).join('');
-const M=[['厂家'],['环节'],['代码'],['市值（亿元）',4],['前三季度营收（亿元）',5],['营收同比',6],['归母净利润（亿元）',7]];let by=4,all=false;const core=['robot','act','motor','trans','bear','sense'].map(k=>LINKS[k]);
+const M=[['厂家'],['环节'],['市值',4],['营收',5],['营收同比',6],['净利润',7],['扣非净利润',8],['毛利率',9],['净利率',10]];let by=4,all=false;const core=['robot','act','motor','trans','bear','sense'].map(k=>LINKS[k]);
 $('mk').innerHTML='<option value="">整机与运动、传感部件</option><option value="*">全部环节</option>'+[...new Set(STOCKS.map(s=>kind[s[0]]))].map(k=>`<option>${k}</option>`).join('');
 $('mhead').innerHTML=M.map(([t,i])=>i?`<th class="n" data-i="${i}"><button>${t}</button></th>`:`<th>${t}</th>`).join('');
 $('msort').innerHTML=M.filter(m=>m[1]).map(([t,i])=>`<option value="${i}">${t}</option>`).join('');
+const pc=v=>v==null?'':num(v,1)+'%';
 const drawM=()=>{const v=$('mk').value,L=STOCKS.filter(s=>v=='*'||(v?kind[s[0]]==v:core.includes(kind[s[0]]))).sort((a,b)=>(b[by]??-1e9)-(a[by]??-1e9));
- $('stocks').innerHTML=(all?L:L.slice(0,15)).map(s=>`<tr><td>${esc(s[0])}</td>${td('环节',kind[s[0]])}${td('代码',s[1])}${td('市值（亿元）',num(s[4]),'n')}${cell('前三季度营收（亿元）',num(s[5],1),'n')}${cell('营收同比',s[6]==null?'':num(s[6],1)+'%','n')}${cell('归母净利润（亿元）',num(s[7],2),'n')}</tr>`).join('');
+ $('stocks').innerHTML=(all?L:L.slice(0,15)).map(s=>`<tr><td>${esc(s[0])}<small>${s[1]}${s[11]&&'，业绩为 '+s[11]}</small></td>${td('环节',kind[s[0]])}${td('市值',num(s[4]),'n')}${cell('营收',num(s[5],1),'n')}${cell('营收同比',pc(s[6]),'n')}${cell('净利润',num(s[7],2),'n'+(s[7]<0?' neg':''))}${cell('扣非净利润',num(s[8],2),'n'+(s[8]<0?' neg':''))}${cell('毛利率',pc(s[9]),'n')}${cell('净利率',pc(s[10]),'n')}</tr>`).join('');
  for(const t of $('mhead').querySelectorAll('[data-i]'))t.dataset.i==by?t.setAttribute('aria-sort','descending'):t.removeAttribute('aria-sort');
  $('msort').value=by;$('mmore').hidden=L.length<=15;$('mmore').textContent=all?'只看前 15 家':`显示全部 ${L.length} 家`};
 $('mhead').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){by=+t.dataset.i;drawM()}});
