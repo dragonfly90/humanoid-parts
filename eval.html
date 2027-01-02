@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器人评测集与数据集</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900}
+h1 span{display:inline-block}h2{font-size:clamp(25px,3.2vw,36px);line-height:1.2;font-weight:900}h3{font-size:19px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lead{max-width:46em;margin-top:12px}.soft{color:var(--soft);font-size:14px}
+.hero{background:var(--hero);color:#fff;padding:0 max(5vw,16px) clamp(32px,5vw,60px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px 0}
+nav b{margin-right:auto;font-size:17px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.bars{margin-top:26px}.bar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+.bar strong{line-height:1.4}.bar i{display:flex;align-items:center;font-style:normal;font-weight:900;font-size:19px;gap:10px}
+.bar i::before{content:"";height:24px;width:calc(var(--v)*.86%);background:var(--acc);border-radius:0 4px 4px 0;flex:none}
+.bar p{grid-column:2;font-size:15px}
+.pale{background:var(--pale)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}td:nth-child(2),td:nth-child(3),td:last-child{white-space:nowrap}
+footer{background:var(--deep);color:#fff}footer p{max-width:48em;margin-top:12px}
+.t2{margin-top:18px}.t2 td:nth-child(n){white-space:normal}.t2 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t2 th button{border:0;background:none;padding:0;min-height:44px;color:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.t2 th[aria-sort] button{color:var(--ink);font-weight:700}
+.t2 td small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.t2 td.neg{color:var(--acc)}.sub{margin-top:44px}.more{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:46px;padding:0 18px;margin-top:16px;cursor:pointer}
+@media(max-width:700px){nav b{width:100%}nav{column-gap:18px}.bar{grid-template-columns:minmax(0,1fr)}.bar p{grid-column:1}
+thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td:first-child{font-size:18px}td:nth-child(2),td:nth-child(3){display:inline;color:var(--soft);font-size:14px}td:nth-child(2)::after{content:" · "}}
+@media(max-width:700px){.t2 td:nth-child(n){display:flex;gap:12px;justify-content:space-between;text-align:right;font-size:15px;color:var(--ink);white-space:normal}.t2 td:nth-child(n)::after{content:none}.t2 td[data-l]::before{content:attr(data-l);color:var(--soft);flex:none;text-align:left}.t2 td:first-child{display:block;font-size:18px;text-align:left}.t2 td.neg:nth-child(n){color:var(--acc)}.t2 td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero h1{margin-top:clamp(18px,3vw,38px);max-width:17em}.hero .lead{font-size:17px}.t2 td:nth-child(2){white-space:nowrap}.t2 td a{white-space:nowrap}.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;margin-top:24px}@media(max-width:700px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<nav><b>机器人评测集</b><a href="#use">使用率</a><a href="#pick">怎么选</a><a href="#evals">评测集</a><a href="#sets">训练数据集</a><a href="supply.html">产业链版</a><a href="index.html">部件科普版</a></nav>
+<h1><span>最常用的 LIBERO，</span><span>已经拉不开差距</span></h1>
+<p class="lead">评测集用来比较机器人模型会不会干活。这里列出 16 个常用评测集和 6 个训练数据集，以操作任务为主，标出哪些专门面向人形机器人。</p>
+</div></header>
+<main>
+<section class="band" id="use" style="padding-bottom:0"><div class="in">
+<h2>研究者实际在用哪些</h2>
+<p class="lead">ICLR 2027 的 1,162 篇机器人模型投稿中，报告各评测集成绩的比例。一篇论文可以用多个，所以不能相加。</p>
+<div class="bars" id="bars"></div>
+<p class="soft" style="margin-top:14px">来源：<a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">NVIDIA 西雅图机器人实验室的综述</a>。统计由作者借助 AI 智能体完成，只反映这一个会议的投稿。</p>
+</div></section>
+<section class="band" id="pick"><div class="in">
+<h2>按目的选</h2>
+<div class="pick">
+<div><h3>想和已有论文对比</h3><p>LIBERO 或 RoboTwin 2.0。可对比的结果最多，但高分不再说明模型更强。</p></div>
+<div><h3>想看模型的真实差距</h3><p>RoboDojo、RoboLab、MolmoSpaces。都是 2026 年发布，提升空间大，计算开销也更高。</p></div>
+<div><h3>想测人形机器人</h3><p>HumanoidBench 测全身行走和操作；需要真机数据可用 Humanoid Everyday。</p></div>
+<div><h3>想知道真机上行不行</h3><p>RoboArena、RoboChallenge，以及 RoboDojo 的真机部分。仿真高分不保证真机能用。</p></div>
+</div></div></section>
+<section class="band" id="evals" style="padding-top:0"><div class="in">
+<h2>常用评测集</h2>
+<table class="t2"><thead><tr><th>名称</th><th>方式</th><th>规模</th><th>测什么</th><th>现状</th><th>链接</th></tr></thead><tbody id="ev"></tbody></table>
+<p class="soft" style="margin-top:12px">现状一栏，HumanoidBench 和 BEHAVIOR-1K 来自各自论文，其余来自 NVIDIA 综述；空白表示没有查到可靠的近期说法。</p>
+</div></section>
+<section class="band" id="sets" style="padding-top:0"><div class="in">
+<h2>常用训练数据集</h2>
+<p class="lead">这些主要用来训练模型，不是考卷。一条轨迹指机器人完成一次动作的完整记录。</p>
+<table class="t2"><thead><tr><th>名称</th><th class="n">轨迹数</th><th>覆盖范围</th><th>人形机器人</th><th>链接</th></tr></thead><tbody id="st"></tbody></table>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+<h2>资料说明</h2>
+<p>整理于 2027 年 1 月。规模数字取自各论文，项目后续可能有更新。名单按使用率和代表性挑选，并不完整，顺序不代表排名。</p>
+<p>使用前请到项目页查看许可，部分数据集限制商业用途或没有写明许可。</p>
+</div></footer>
+<script src="eval.js?v=eb6a65d5"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const W={sim:'仿真',real:'真机',both:'仿真和真机'};
+const td=(l,v,c='')=>v?`<td data-l="${l}"${c&&` class="${c}"`}>${v}</td>`:'<td></td>';
+const links=(p,h)=>`<span><a href="${esc(p)}">论文</a>${h?`、<a href="${esc(h)}">项目页</a>`:''}</span>`;
+$('bars').innerHTML=USE.map(([n,c])=>{const v=(c/1162*100).toFixed(c<100?1:0);return `<div class="bar"><strong>${esc(n)}</strong><i style="--v:${v*1.8}">${v}%</i></div>`}).join('');
+$('ev').innerHTML=EVALS.map(([n,y,w,z,t,s,p,h])=>`<tr><td>${esc(n)}<small>${y} 年</small></td>${td('方式',W[w])}${td('规模',esc(z))}${td('测什么',esc(t))}${td('现状',esc(s))}${td('链接',links(p,h))}</tr>`).join('');
+$('st').innerHTML=SETS.map(([n,y,q,z,m,p,h])=>`<tr><td>${esc(n)}<small>${y} 年</small></td>${td('轨迹数',esc(q),'n')}${td('覆盖范围',esc(z))}${td('人形机器人',esc(m))}${td('链接',links(p,h))}</tr>`).join('');
+}
+</script>
+</body>
+</html>

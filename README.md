@@ -6,6 +6,7 @@
 
 - 科普版首页：<https://dragonfly90.github.io/humanoid-parts/>
 - 产业链版（厂家、出货量、市值和利润）：<https://dragonfly90.github.io/humanoid-parts/supply.html>
+- 机器人评测集与数据集：<https://dragonfly90.github.io/humanoid-parts/eval.html>
 
 ## 本地查看
 
@@ -23,6 +24,7 @@ python3 -m http.server 8765
 - `parts.js`：部件文字内容
 - `supply.html`、`supply.js`：产业链版页面和厂家数据，每条附来源
 - `market.js`：出货量、市值、市盈率和利润，市值为 2026-12-31 数据，需手动更新
+- `eval.html`、`eval.js`：常用机器人评测集和训练数据集
 - `photos.js`：照片的图注、作者和许可
 - `img/`：照片，文件名对应 `parts.js` 里的编号
 

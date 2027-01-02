@@ -63,7 +63,7 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 </head>
 <body>
 <header class="hero"><div class="in">
-<nav><b>人形机器人产业链</b><a href="#cost">成本</a><a href="#market">出货、市值、利润</a><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="index.html">部件科普版</a></nav>
+<nav><b>人形机器人产业链</b><a href="#cost">成本</a><a href="#market">出货、市值、利润</a><a href="#share">集中度</a><a href="#risk">供应风险</a><a href="#deals">供货关系</a><a href="#firms">厂家名录</a><a href="eval.html">评测集</a><a href="index.html">部件科普版</a></nav>
 <h1><span>钱主要花在关节上，</span><span>风险集中在磁铁和丝杠</span></h1>
 <p class="lead">一台人形机器人从材料到整机要经过四段。点任意环节，直接查看对应厂家。</p>
 <div class="map">
@@ -101,7 +101,11 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 <button class="more" id="mmore"></button>
 <p class="soft" style="margin-top:12px">金额单位都是亿元人民币，外币按欧洲央行 2026 年 12 月 31 日汇率折算。营收和利润为 2026 年前三季度，期间不同的在厂家名下注明。净利润指归属于母公司股东的部分；扣非净利润剔除投资收益、政府补助等一次性项目，只有 A 股公司披露。例如五洲新春净利润 9.83 亿元，主要是所持洛轴股份上市后的<a href="https://wap.eastmoney.com/a/202610283911420312.html">浮盈</a>，扣非只有 0.70 亿元。空白表示没有查到或不适用。</p>
 <p class="soft" style="margin-top:8px">市盈率是市值除以最近四个季度的净利润，亏损公司没有市盈率。净利润含一次性收益时，市盈率会偏低，例如五洲新春的 23.9。Harmonic Drive 的来源数据与最新财报对不上，留空。</p>
-<p class="soft" style="margin-top:8px">市值和市盈率取自 2026 年 12 月 31 日<a href="https://gu.qq.com/">腾讯证券</a>收盘行情；日本、德国、韩国公司为 <a href="https://companiesmarketcap.com/">CompaniesMarketCap</a> 的数据，市值为 2026 年 12 月，市盈率为 2027 年 1 月初。业绩来自<a href="https://data.eastmoney.com/bbsj/">东方财富</a>，Harmonic Drive 来自<a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf">公司财报</a>，Hyundai Mobis 来自 <a href="https://stockhub.kr/en/insights/view_1793322819711_pf614btjj-hyundai-mobis-2026q3-earnings">StockHub</a>。仅供了解行业，不构成投资建议。</p>
+<p class="soft" style="margin-top:8px">市值和市盈率取自 2026 年 12 月 31 日<a href="https://gu.qq.com/">腾讯证券</a>收盘行情；日本、德国、韩国公司为 <a href="https://companiesmarketcap.com/">CompaniesMarketCap</a> 的数据，市值为 2026 年 12 月，市盈率为 2027 年 1 月初。港股市盈率按最近公布的四个季度利润计算。业绩来自<a href="https://data.eastmoney.com/bbsj/">东方财富</a>，Harmonic Drive 来自<a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573783.pdf">公司财报</a>，Hyundai Mobis 来自 <a href="https://stockhub.kr/en/insights/view_1793322819711_pf614btjj-hyundai-mobis-2026q3-earnings">StockHub</a>。仅供了解行业，不构成投资建议。</p>
+<h3 class="sub" id="light">轻工业机器人：14 家里 6 家亏损，翼菲科技也在其中</h3>
+<p class="lead">这类机器人用在食品、日化、医药和消费电子等产线，多数不是人形机器人公司，放在这里作对照。亏损公司没有市盈率，可以看市销率，也就是市值除以营收。</p>
+<table class="t2"><thead><tr><th>厂家</th><th>相关业务</th><th class="n">市值</th><th class="n">市盈率</th><th class="n">市销率</th><th class="n">营收</th><th class="n">净利润</th></tr></thead><tbody id="lights"></tbody></table>
+<p class="soft" style="margin-top:12px">“轻工业机器人”没有标准名单，这里按应用挑选，并不完整。金额单位为亿元人民币，营收和净利润为最近四个季度合计；微亿智造没有查到 2026 年中报，用 2025 年全年，它的利润只有约 500 万元，所以市盈率极高。市值为 2026 年 12 月 31 日收盘，来自<a href="https://gu.qq.com/">腾讯证券</a>；业绩来自<a href="https://data.eastmoney.com/bbsj/">东方财富</a>，倍数由此计算。数字反映整家公司，不只是机器人业务。</p>
 </div></section>
 <section class="band" id="share"><div class="in">
 <h2>哪些环节掌握在少数厂家手里</h2>
@@ -135,7 +139,7 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(-
 <p>名录不完整，未收录不代表没有相关产品。收录不代表推荐，也不构成投资或采购建议。</p>
 </div></footer>
 <script src="supply.js?v=b4a54f04"></script>
-<script src="market.js?v=5ec5a656"></script>
+<script src="market.js?v=271de6a2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -165,6 +169,7 @@ const ratio=v=>v==null?'':v<0?'亏损':num(v,1);
 const cap=n=>{const s=S[n];return `市值约 ${num(s[4])} 亿元`+(s[3]=='元'?'':`（${num(s[2])} 亿${s[3]}）`)+(s[12]<0?'，亏损，无市盈率':`，市盈率 ${ratio(s[12])}`)};
 $('makers').innerHTML=MAKERS.map(([n,a,b,q,v,g,u])=>`<tr><td>${esc(n)}</td>${cell('2025 年',esc(a))}${cell('2026 上半年',esc(b))}${cell('三季度份额',q,'n')}${cell('市值或估值',v[0]=='@'?cap(v.slice(1)):esc(v))}${cell('盈利',esc(g))}${td('来源','<span>'+u.map(([t,h])=>`<a href="${esc(h)}">${esc(t)}</a>`).join('、')+'</span>')}</tr>`).join('');
 $('partsout').innerHTML=PARTS_OUT.map(([n,p,q,w,u])=>`<tr><td>${esc(n)}</td>${td('部件',p)}${td('数量',q,'n')}${td('口径',esc(w))}${td('来源',`<a href="${esc(u)}">来源</a>`)}</tr>`).join('');
+$('lights').innerHTML=LIGHT.map(s=>`<tr><td>${esc(s[0])}<small>${s[1]}${s[8]&&'，业绩为 '+s[8]}</small></td>${td('相关业务',esc(s[2]))}${td('市值',num(s[3]),'n')}${td('市盈率',ratio(s[6]),'n'+(s[6]<0?' neg':''))}${td('市销率',num(s[7],1),'n')}${td('营收',num(s[4],1),'n')}${td('净利润',num(s[5],2),'n'+(s[5]<0?' neg':''))}</tr>`).join('');
 const M=[['厂家'],['环节'],['市值',4],['市盈率',12],['营收',5],['营收同比',6],['净利润',7],['扣非净利润',8],['毛利率',9],['净利率',10]];let by=4,all=false;const core=['robot','act','motor','trans','bear','sense'].map(k=>LINKS[k]);
 $('mk').innerHTML='<option value="">整机与运动、传感部件</option><option value="*">全部环节</option>'+[...new Set(STOCKS.map(s=>kind[s[0]]))].map(k=>`<option>${k}</option>`).join('');
 $('mhead').innerHTML=M.map(([t,i])=>i?`<th class="n" data-i="${i}"><button>${t}</button></th>`:`<th>${t}</th>`).join('');
