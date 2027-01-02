@@ -2,6 +2,11 @@
 
 面向普通读者的科普网站：48 种人形机器人部件，每种都有照片、通俗比喻、作用和难点。
 
+## 在线访问
+
+- 科普版首页：<https://dragonfly90.github.io/humanoid-parts/>
+- 产业链版（厂家、出货量、市值和利润）：<https://dragonfly90.github.io/humanoid-parts/supply.html>
+
 ## 本地查看
 
 纯静态页面，无需安装依赖。直接用浏览器打开 `index.html`，或运行：
