@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人形机器人算法总结</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1412);--ink:light-dark(#1d1614,#f6ece8);--soft:light-dark(#6a5a55,#bda9a2);--line:light-dark(#e6dcd8,#40312c);--pale:light-dark(#fdeee9,#2a1d19);--hero:light-dark(#e9482a,#a92f17);--deep:light-dark(#c93518,#8a2410);--acc:light-dark(#c4320f,#ff8b6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900}
+h1 span{display:inline-block}h2{font-size:clamp(25px,3.2vw,36px);line-height:1.2;font-weight:900}h3{font-size:19px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lead{max-width:46em;margin-top:12px}.soft{color:var(--soft);font-size:14px}
+.hero{background:var(--hero);color:#fff;padding:0 max(5vw,16px) clamp(32px,5vw,60px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px 0}
+nav b{margin-right:auto;font-size:17px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.bars{margin-top:26px}.bar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+.bar strong{line-height:1.4}.bar i{display:flex;align-items:center;font-style:normal;font-weight:900;font-size:19px;gap:10px}
+.bar i::before{content:"";height:24px;width:calc(var(--v)*.86%);background:var(--acc);border-radius:0 4px 4px 0;flex:none}
+.bar p{grid-column:2;font-size:15px}
+.pale{background:var(--pale)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}td:nth-child(2),td:nth-child(3),td:last-child{white-space:nowrap}
+footer{background:var(--deep);color:#fff}footer p{max-width:48em;margin-top:12px}
+.t2{margin-top:18px}.t2 td:nth-child(n){white-space:normal}.t2 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t2 th button{border:0;background:none;padding:0;min-height:44px;color:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.t2 th[aria-sort] button{color:var(--ink);font-weight:700}
+.t2 td small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.t2 td.neg{color:var(--acc)}.sub{margin-top:44px}.more{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:46px;padding:0 18px;margin-top:16px;cursor:pointer}
+@media(max-width:700px){nav b{width:100%}nav{column-gap:18px}.bar{grid-template-columns:minmax(0,1fr)}.bar p{grid-column:1}
+thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td:first-child{font-size:18px}td:nth-child(2),td:nth-child(3){display:inline;color:var(--soft);font-size:14px}td:nth-child(2)::after{content:" · "}}
+@media(max-width:700px){.t2 td:nth-child(n){display:flex;gap:12px;justify-content:space-between;text-align:right;font-size:15px;color:var(--ink);white-space:normal}.t2 td:nth-child(n)::after{content:none}.t2 td[data-l]::before{content:attr(data-l);color:var(--soft);flex:none;text-align:left}.t2 td:first-child{display:block;font-size:18px;text-align:left}.t2 td.neg:nth-child(n){color:var(--acc)}.t2 td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero h1{margin-top:clamp(18px,3vw,38px);max-width:17em}.hero .lead{font-size:17px}.t2 td:nth-child(2){white-space:nowrap}.t2 td a{white-space:nowrap}.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;margin-top:24px}@media(max-width:700px){.pick{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:6px;margin-top:30px}.stack a{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:4px 24px;align-items:center;background:#fff;color:#1d1614;padding:16px 20px;border-radius:10px;text-decoration:none}
+.stack a:last-child{background:#1d1614;color:#fff}.stack b{font-size:20px;font-weight:900;text-decoration:underline;text-underline-offset:4px}.stack i{font-style:normal;font-size:14px;opacity:.8;text-align:right}
+.grp{margin-top:40px}.grp h2{margin-bottom:12px}.algo{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 36px}.algo small{font-size:14px;color:var(--soft);font-weight:400;display:block}
+.algo dl{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 10px;margin-top:8px}.algo dt{color:var(--soft)}.steps{padding-left:1.4em;margin:22px 0 0;max-width:46em}.steps li{margin-top:12px;padding-left:6px}
+@media(max-width:700px){.stack a,.algo{grid-template-columns:minmax(0,1fr)}.stack i{text-align:left}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<nav><b>机器人算法</b><a href="#list">算法一览</a><a href="#train">怎么练成</a><a href="#pick">怎么选</a><a href="#hot">研究热点</a><a href="eval.html">评测集</a><a href="supply.html">产业链版</a><a href="index.html">部件科普版</a></nav>
+<h1><span>上层决定做什么，</span><span>下层保证不摔倒</span></h1>
+<p class="lead">人形机器人通常不是靠一个算法，而是几层算法配合，越往下反应越快。点任意一层，查看对应的算法。</p>
+<div class="stack"><a href="#plan"><b>规划</b><span>决定先做什么、后做什么</span><i>约每秒几次，或更慢</i></a><a href="#hand"><b>操作</b><span>看图像、听指令，给出手和手臂的动作</span><i>约每秒几次到上百次</i></a><a href="#body"><b>全身动作</b><span>让手、腰、腿配合，动作像人</span><i>约每秒几十次</i></a><a href="#walk"><b>行走与平衡</b><span>保证不摔倒，算出每个关节该用多大力</span><i>约每秒几十到上千次</i></a></div>
+<p style="margin-top:12px;font-size:14px">频率是常见量级，随机型和算法变化。有的系统会合并其中几层。</p>
+</div></header>
+<main>
+<section class="band" id="list"><div class="in">
+<h2>16 类主要算法</h2>
+<div class="grp" id="plan"><h2 style="font-size:24px">规划</h2><div id="g-plan"></div></div>
+<div class="grp" id="hand"><h2 style="font-size:24px">操作</h2><div id="g-hand"></div></div>
+<div class="grp" id="body"><h2 style="font-size:24px">全身动作</h2><div id="g-body"></div></div>
+<div class="grp" id="walk"><h2 style="font-size:24px">行走与平衡</h2><div id="g-walk"></div></div>
+</div></section>
+<section class="band pale" id="train"><div class="in">
+<h2>一个行走策略是怎么练成的</h2>
+<ol class="steps">
+<li><b>搭仿真：</b>把机器人的重量、关节和电机特性放进物理仿真器。</li>
+<li><b>大量试错：</b>成千上万个虚拟机器人同时练，走得稳加分，摔倒扣分。</li>
+<li><b>加入变化：</b>随机改变地面摩擦、负重和推力，避免只会应付一种环境。</li>
+<li><b>上真机：</b>把策略装到机器人上，对比仿真与实际的差别，再修正重练。</li>
+</ol>
+<p class="lead">操作任务多走另一条路：先由人遥操作示范，再让模型模仿，最后可用强化学习提高成功率。</p>
+</div></section>
+<section class="band" id="pick"><div class="in">
+<h2>按任务选</h2>
+<div class="pick">
+<div><h3>稳定行走、上下台阶</h3><p>强化学习加 Sim-to-Real 是近年的常见做法；需要明确约束和可解释性时，用 MPC 加全身控制。</p></div>
+<div><h3>跳舞、模仿人的动作</h3><p>动作跟踪或 AMP，需要人体动作捕捉数据。</p></div>
+<div><h3>固定工位的单一精细操作</h3><p>ACT 或扩散策略，先采几十到几百次示范。</p></div>
+<div><h3>听指令做多种任务</h3><p>在开源 VLA 上微调；长流程任务再加一个大模型负责规划。</p></div>
+</div></div></section>
+<section class="band" id="hot" style="padding-top:0"><div class="in">
+<h2>最近在研究什么</h2>
+<p class="lead">ICLR 2027 的 1,162 篇机器人模型投稿中，各方向所占比例。世界-动作模型一年前还很少见，现在投稿最多。</p>
+<div class="bars" id="bars"></div>
+<p class="soft" style="margin-top:14px">来源：<a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">NVIDIA 西雅图机器人实验室的综述</a>。一篇论文可能属于多个方向；统计偏重操作，不能代表行走和全身控制的研究量。</p>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+<h2>资料说明</h2>
+<p>整理于 2027 年 1 月。原理依据所列论文和综述；长处、短处、运行频率和选用建议是编者归纳的一般情况，具体效果取决于机器人、数据和任务。</p>
+<p>年份指代表性论文发表或开始流行的时间。名单按影响力和代表性挑选，并不完整。各模型的成绩对比见<a href="eval.html">评测集页</a>。</p>
+</div></footer>
+<script src="algo.js?v=442318b8"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+for(const k of ['plan','hand','body','walk'])$('g-'+k).innerHTML=ALGOS.filter(a=>a[0]==k).map(([,n,y,h,g,b,l])=>`<article class="algo"><h3>${esc(n)}<small>${typeof y=='number'?y+' 年':esc(y)}</small></h3><div><p>${esc(h)}。</p><dl><dt>长处</dt><dd>${esc(g)}</dd><dt>短处</dt><dd>${esc(b)}</dd><dt>资料</dt><dd>${l.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('、')}</dd></dl></div></article>`).join('');
+$('bars').innerHTML=TOPICS.map(([n,c])=>{const v=(c/1162*100).toFixed(c<100?1:0);return `<div class="bar"><strong>${esc(n)}</strong><i style="--v:${v*3.8}">${v}%</i></div>`}).join('');
+}
+</script>
+</body>
+</html>
